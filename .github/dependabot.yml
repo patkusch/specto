@@ -29,3 +29,7 @@ updates:
     groups:
       all-updates:
         patterns: ["*"]
+    # Stay on the chosen language release; only take rebuilds and patch releases of the base image.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
