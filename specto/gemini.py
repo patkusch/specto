@@ -287,6 +287,8 @@ def _http_error_message(error: urllib.error.HTTPError, model: str) -> str:
         raw = error.read().decode("utf-8", errors="replace")
     except Exception:  # pragma: no cover - reading a closed error body
         raw = ""
+    finally:
+        error.close()  # the body is read; do not leave the reply open
     api_message = ""
     try:
         payload = json.loads(raw) if raw else {}
