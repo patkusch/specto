@@ -16,3 +16,6 @@ To run specto on it: `specto run examples/claims/walkthrough.mp4 --transcript ex
 bring-your-own-model path: 6 screens, 42 fields, 46 requirements, 60
 criteria and 23 questions, with overall recall 1.00 against `expected.json`.
 Use it to compare a new prompt or model.
+
+The pictures in `reference/report.md` do not show, because the folder they came
+from is not in the repo. Run specto on the recording to make your own.
