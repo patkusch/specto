@@ -29,3 +29,6 @@ The two misses, described honestly:
   signature?". The reading asked about the boundary instead ("does a parcel
   worth exactly £100 need a photo and signature?"), which is close but does
   not match.
+
+The pictures in `reference/report.md` do not show, because the folder they came
+from is not in the repo. Run specto on the recording to make your own.
