@@ -20,3 +20,6 @@ model gave to the two request files (`chunk_01.response.json`,
 against `expected.json` (overall recall 1.00) and the Markdown report. This is the example the reading prompt was tuned against: an earlier reading scored 0.93, the prompt was changed on 2026-09-16, and this reading came after. Treat the 1.00 as a training score, not evidence; the held-out score is in `examples/deliveries/`. Use
 it to compare a new prompt or a new model: run the pipeline, then diff the
 score.
+
+The pictures in `reference/report.md` do not show, because the folder they came
+from is not in the repo. Run specto on the recording to make your own.
