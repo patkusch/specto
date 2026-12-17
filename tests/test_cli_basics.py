@@ -35,3 +35,12 @@ def test_an_unknown_command_is_refused(capsys):
     code, _, err = run(capsys, ["bogus"])
     assert code == 2
     assert "bogus" in err
+
+
+@pytest.mark.parametrize("command", ["export", "load", "answers", "redact", "restore", "status", "requests", "resolve"])
+def test_a_missing_output_folder_is_a_plain_message(capsys, tmp_path, command):
+    missing = tmp_path / "no-such-run"
+    code, out, err = run(capsys, [command, str(missing)])
+    assert code == 2
+    assert f"specto: {missing} is not a folder" in err
+    assert "Traceback" not in err

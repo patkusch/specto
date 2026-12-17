@@ -98,7 +98,7 @@ def test_commands_take_only_the_settings_they_have(project: Path, monkeypatch) -
         '[run]\nmodel = "m"\nprovider = "gemini"\neffort = "low"\nwhisper_model = "small"\nout = "o"\nmax_cost = 1\n'
         "[watch]\ninterval = 30\n", encoding="utf-8")
     seen = _capture(monkeypatch, "cmd_resolve")
-    assert main(["resolve", "somewhere"]) == 0
+    assert main(["resolve", str(project)]) == 0
     assert (seen["model"], seen["provider"], seen["effort"]) == ("m", "gemini", "low")
     assert "out" not in seen
 

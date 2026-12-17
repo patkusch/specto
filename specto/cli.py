@@ -806,6 +806,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    out_dir = getattr(args, "out_dir", None)
+    if out_dir is not None and not Path(out_dir).is_dir():
+        print(f"specto: {out_dir} is not a folder. Give the output folder of a run, e.g. out/<video name>", file=sys.stderr)
+        return 2
     if args.command in project_config.COMMAND_KEYS:
         try:
             config = project_config.load_config(args.config)

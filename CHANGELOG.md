@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change was pushed.
 
+## Unreleased
+
+- Commands that work on a finished run's folder (`export`, `load`, `answers`, `redact`, `requests`, `resolve`) crashed with a Python error when the folder did not exist, and `status` and `restore` answered as if it did. They now say the folder is not there.
+
 ## 0.8.0 (2026-09-22)
 
 **Who said what.** `--speakers` labels each transcript segment that does not
