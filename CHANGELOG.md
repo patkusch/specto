@@ -9,6 +9,7 @@ Newest first. Dates are when the change was pushed.
 - `specto run` on a recording that did not exist, a folder with no screenshots, or a file ffmpeg could not read crashed with a Python error. It now says what is wrong.
 - `specto score` with a missing or wrongly shaped answer key crashed with a Python error, and `--min 2` could never pass because recall is at most 1. Both are now plain messages.
 - `specto merge` with the same run listed twice counted every screen and field twice, and using a source as the output folder crashed with a Python error. Both are now refused.
+- `specto live --replay` with a folder that did not exist crashed with a Python error, and `--every 0` (or `--interval 0`, `--audio-chunk 0`) was accepted. They are now refused with a plain message.
 
 ## 0.8.0 (2026-09-22)
 

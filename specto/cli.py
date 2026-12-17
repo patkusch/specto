@@ -204,6 +204,13 @@ def cmd_live(args: argparse.Namespace) -> int:
     from .live import capture, replay
 
     out_dir = Path(args.out)
+    for flag in ("every", "interval", "audio_chunk"):
+        if getattr(args, flag) <= 0:
+            print(f"specto: --{flag.replace('_', '-')} must be more than 0 seconds", file=sys.stderr)
+            return 2
+    if args.replay and not Path(args.replay).is_dir():
+        print(f"specto: --replay {args.replay} is not a folder of screenshots", file=sys.stderr)
+        return 2
     if args.fake:
         from .fake import FakeCaller
         caller = FakeCaller()

@@ -100,3 +100,13 @@ def test_merge_refuses_the_same_run_twice_and_its_own_output_folder(capsys, tmp_
     assert code == 2
     assert "is also a source" in err
     assert "Traceback" not in err
+
+
+def test_live_replay_from_a_missing_folder_or_with_no_wait_is_refused(capsys, tmp_path):
+    code, _, err = run(capsys, ["live", "--replay", str(tmp_path / "missing"), "--out", str(tmp_path / "o"), "--fake"])
+    assert code == 2
+    assert "is not a folder" in err
+    for flag in ("--every", "--interval", "--audio-chunk"):
+        code, _, err = run(capsys, ["live", "--replay", str(tmp_path), "--out", str(tmp_path / "o"), "--fake", flag, "0"])
+        assert code == 2, flag
+        assert f"specto: {flag} must be more than 0 seconds" in err
