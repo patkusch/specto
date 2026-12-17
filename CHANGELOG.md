@@ -6,6 +6,7 @@ Newest first. Dates are when the change was pushed.
 
 - Commands that work on a finished run's folder (`export`, `load`, `answers`, `redact`, `requests`, `resolve`) crashed with a Python error when the folder did not exist, and `status` and `restore` answered as if it did. They now say the folder is not there.
 - `--frames-per-call 0`, `--max-frames 0`, `--sample-fps 0` and a negative `--hash-distance` were accepted on the command line, though `specto.toml` already refused the same values. They are now refused in both places.
+- `specto run` on a recording that did not exist, a folder with no screenshots, or a file ffmpeg could not read crashed with a Python error. It now says what is wrong.
 
 ## 0.8.0 (2026-09-22)
 

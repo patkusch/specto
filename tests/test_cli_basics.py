@@ -57,3 +57,15 @@ def test_requests_refuses_zero_frames_per_call(capsys, tmp_path):
     code, _, err = run(capsys, ["requests", str(tmp_path), "--frames-per-call", "0"])
     assert code == 2
     assert "specto: --frames-per-call must be at least 1" in err
+
+
+def test_a_recording_that_is_missing_or_unreadable_is_a_plain_message(capsys, tmp_path):
+    empty = tmp_path / "shots"
+    empty.mkdir()
+    not_video = tmp_path / "notes.mp4"
+    not_video.write_text("not a video")
+    for source, said in ((tmp_path / "missing.mp4", "does not exist"), (empty, "no screenshots"), (not_video, "could not read")):
+        code, _, err = run(capsys, ["run", str(source), "--fake", "--out", str(tmp_path / "out")])
+        assert code == 2, source
+        assert said in err
+        assert "Traceback" not in err

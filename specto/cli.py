@@ -178,8 +178,15 @@ def run_pipeline(source: Path, out_dir: Path, args: argparse.Namespace) -> int:
 
 def cmd_run(args: argparse.Namespace) -> int:
     source = Path(args.video)
+    if not source.exists():
+        print(f"specto: {source} does not exist", file=sys.stderr)
+        return 2
     out_dir = Path(args.out or Path("out") / (source.name or "run"))
-    return run_pipeline(source, out_dir, args)
+    try:
+        return run_pipeline(source, out_dir, args)
+    except (FileNotFoundError, RuntimeError) as error:
+        print(f"specto: {error}", file=sys.stderr)
+        return 2
 
 
 def cmd_export(args: argparse.Namespace) -> int:
