@@ -806,6 +806,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "requests" and args.frames_per_call < 1:
+        print("specto: --frames-per-call must be at least 1", file=sys.stderr)
+        return 2
     out_dir = getattr(args, "out_dir", None)
     if out_dir is not None and not Path(out_dir).is_dir():
         print(f"specto: {out_dir} is not a folder. Give the output folder of a run, e.g. out/<video name>", file=sys.stderr)
@@ -819,6 +822,11 @@ def main(argv: list[str] | None = None) -> int:
         from_file = project_config.apply_config(args, config)
         if from_file:
             print(f"config: {config.path} sets {', '.join(from_file)}")
+        for name in project_config.COMMAND_KEYS[args.command]:
+            low, value = project_config.BY_NAME[name].minimum, getattr(args, name, None)
+            if low is not None and isinstance(value, (int, float)) and value < low:
+                print(f"specto: --{name.replace('_', '-')} must be at least {low:g}, got {value:g}", file=sys.stderr)
+                return 2
         if args.command == "live" and not args.out:
             parser.error("the following arguments are required: --out (or set out in specto.toml)")
     return args.func(args)

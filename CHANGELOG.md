@@ -5,6 +5,7 @@ Newest first. Dates are when the change was pushed.
 ## Unreleased
 
 - Commands that work on a finished run's folder (`export`, `load`, `answers`, `redact`, `requests`, `resolve`) crashed with a Python error when the folder did not exist, and `status` and `restore` answered as if it did. They now say the folder is not there.
+- `--frames-per-call 0`, `--max-frames 0`, `--sample-fps 0` and a negative `--hash-distance` were accepted on the command line, though `specto.toml` already refused the same values. They are now refused in both places.
 
 ## 0.8.0 (2026-09-22)
 
