@@ -8,6 +8,7 @@ Newest first. Dates are when the change was pushed.
 - `--frames-per-call 0`, `--max-frames 0`, `--sample-fps 0` and a negative `--hash-distance` were accepted on the command line, though `specto.toml` already refused the same values. They are now refused in both places.
 - `specto run` on a recording that did not exist, a folder with no screenshots, or a file ffmpeg could not read crashed with a Python error. It now says what is wrong.
 - `specto score` with a missing or wrongly shaped answer key crashed with a Python error, and `--min 2` could never pass because recall is at most 1. Both are now plain messages.
+- `specto merge` with the same run listed twice counted every screen and field twice, and using a source as the output folder crashed with a Python error. Both are now refused.
 
 ## 0.8.0 (2026-09-22)
 

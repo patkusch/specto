@@ -88,3 +88,15 @@ def test_score_refuses_a_min_that_no_recall_can_reach(capsys, tmp_path):
     code, _, err = run(capsys, ["score", str(tmp_path), str(tmp_path / "k.json"), "--min", "2"])
     assert code == 2
     assert "--min is a share between 0 and 1" in err
+
+
+def test_merge_refuses_the_same_run_twice_and_its_own_output_folder(capsys, tmp_path):
+    a = tmp_path / "a"
+    a.mkdir()
+    code, _, err = run(capsys, ["merge", str(a), str(tmp_path / "." / "a"), "--out", str(tmp_path / "m")])
+    assert code == 2
+    assert "is listed twice" in err
+    code, _, err = run(capsys, ["merge", str(a), "--out", str(a)])
+    assert code == 2
+    assert "is also a source" in err
+    assert "Traceback" not in err

@@ -352,7 +352,18 @@ def cmd_merge(args: argparse.Namespace) -> int:
     from .merge import merge_dirs, merge_report
 
     out_dir = Path(args.out)
-    analysis, recording = merge_dirs(args.sources, out_dir)
+    seen = {}
+    for src in args.sources:
+        key = Path(src).resolve()
+        if key in seen:
+            print(f"specto: {src} is listed twice (also as {seen[key]}); each run is merged once", file=sys.stderr)
+            return 2
+        seen[key] = src
+    try:
+        analysis, recording = merge_dirs(args.sources, out_dir)
+    except ValueError as error:
+        print(f"specto: {error}", file=sys.stderr)
+        return 2
     print(merge_report(args.sources, analysis))
     for name, p in export_all(analysis, recording, out_dir).items():
         print(f"wrote {name}: {p}")
