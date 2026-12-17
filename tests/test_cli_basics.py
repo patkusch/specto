@@ -69,3 +69,22 @@ def test_a_recording_that_is_missing_or_unreadable_is_a_plain_message(capsys, tm
         assert code == 2, source
         assert said in err
         assert "Traceback" not in err
+
+
+def test_score_with_a_missing_or_wrong_answer_key_is_a_plain_message(capsys, tmp_path):
+    import shutil
+    from pathlib import Path
+    shutil.copy(Path(__file__).resolve().parent.parent / "examples" / "onboarding" / "reference" / "analysis.json", tmp_path)
+    wrong = tmp_path / "wrong.json"
+    wrong.write_text('{"title": "x"}')
+    for key, said in ((tmp_path / "missing.json", "could not read the answer key"), (wrong, "unknown categories")):
+        code, _, err = run(capsys, ["score", str(tmp_path), str(key)])
+        assert code == 2
+        assert said in err
+        assert "Traceback" not in err
+
+
+def test_score_refuses_a_min_that_no_recall_can_reach(capsys, tmp_path):
+    code, _, err = run(capsys, ["score", str(tmp_path), str(tmp_path / "k.json"), "--min", "2"])
+    assert code == 2
+    assert "--min is a share between 0 and 1" in err

@@ -662,7 +662,17 @@ def cmd_init(args: argparse.Namespace) -> int:
 def cmd_score(args: argparse.Namespace) -> int:
     from .score import main as score_main
 
-    return score_main([args.out_dir, args.expected, "--min", str(args.min)])
+    if not 0 <= args.min <= 1:
+        print("specto: --min is a share between 0 and 1, e.g. 0.8 for 80% recall", file=sys.stderr)
+        return 2
+    try:
+        return score_main([args.out_dir, args.expected, "--min", str(args.min)])
+    except OSError as error:
+        print(f"specto: could not read the answer key or the run: {error}", file=sys.stderr)
+        return 2
+    except ValueError as error:
+        print(f"specto: {error}", file=sys.stderr)
+        return 2
 
 
 def build_parser() -> argparse.ArgumentParser:
