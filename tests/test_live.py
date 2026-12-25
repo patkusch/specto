@@ -346,7 +346,8 @@ def test_take_screenshot_grim_missing_on_linux_says_how_to_install(tmp_path: Pat
 
 def test_take_screenshot_rejects_an_empty_file(tmp_path: Path):
     fake = tmp_path / "screencapture"
-    fake.write_text("#!/bin/sh\n: > \"$5\"\nexit 0\n")  # exits 0 but writes an empty file
+    # exits 0 but writes an empty file; the picture's path is the last argument
+    fake.write_text('#!/bin/sh\nfor path; do :; done\n: > "$path"\nexit 0\n')
     fake.chmod(0o755)
     ok, error = take_screenshot(tmp_path / "shot.jpg", command=str(fake), backend="screencapture")
     assert ok is False and "screencapture: no image written" in error
