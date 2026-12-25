@@ -4,6 +4,10 @@ Newest first. Dates are when the change was pushed.
 
 ## Unreleased
 
+## 0.8.1 (2026-12-25)
+
+- `specto --version` prints the version.
+- `specto score` could fail a reading that scored exactly the `--min` you asked for, on Python 3.11, because of rounding. It now passes.
 - Commands that work on a finished run's folder (`export`, `load`, `answers`, `redact`, `requests`, `resolve`) crashed with a Python error when the folder did not exist, and `status` and `restore` answered as if it did. They now say the folder is not there.
 - `--frames-per-call 0`, `--max-frames 0`, `--sample-fps 0` and a negative `--hash-distance` were accepted on the command line, though `specto.toml` already refused the same values. They are now refused in both places.
 - `specto run` on a recording that did not exist, a folder with no screenshots, or a file ffmpeg could not read crashed with a Python error. It now says what is wrong.
@@ -12,6 +16,8 @@ Newest first. Dates are when the change was pushed.
 - `specto live --replay` with a folder that did not exist crashed with a Python error, and `--every 0` (or `--interval 0`, `--audio-chunk 0`) was accepted. They are now refused with a plain message.
 
 ## 0.8.0 (2026-09-22)
+
+This version was on the main branch but never had its own release. 0.8.1 is the first release with these changes.
 
 **Who said what.** `--speakers` labels each transcript segment that does not
 already carry a speaker name with a speaker cluster found from the
